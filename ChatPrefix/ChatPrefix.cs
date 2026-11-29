@@ -33,7 +33,12 @@ public sealed class ChatPrefix : BasePlugin
         "Лучшие Читы на {ORANGE}RezTop.cc",
         "Rezolver могет",
         "Как вам {ORANGE}RezTop{WHITE}?",
-        "Кстати {ORANGE}RezTop{WHITE} могёт CS"
+        "Кстати {ORANGE}RezTop{WHITE} могёт CS",
+        "Фига в телеге {ORANGE}RezTop{WHITE} много интересного",
+        "Скоро куплю {ORANGE}RezTop",
+        "А вы тоже с {ORANGE}RezTop{WHITE}?",
+        "Чтобы выберешь {ORANGE}RezTop{WHITE} или {ORANGE}RezTop{WHITE} :D",
+        "Мой любимчик Кодер Rezolver"
     };
 
     private static readonly Regex ColorToken = new(
