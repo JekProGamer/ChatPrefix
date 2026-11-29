@@ -31,14 +31,14 @@ public sealed class ChatPrefix : BasePlugin
     {
         "Я люблю {ORANGE}RezTop.cc",
         "Лучшие Читы на {ORANGE}RezTop.cc",
-        "Rezolver могет",
+        "{RED}Rezolver{WHITE} могет",
         "Как вам {ORANGE}RezTop{WHITE}?",
         "Кстати {ORANGE}RezTop{WHITE} могёт CS",
         "Фига в телеге {ORANGE}RezTop{WHITE} много интересного",
         "Скоро куплю {ORANGE}RezTop",
         "А вы тоже с {ORANGE}RezTop{WHITE}?",
         "Чтобы выберешь {ORANGE}RezTop{WHITE} или {ORANGE}RezTop{WHITE} :D",
-        "Мой любимчик Кодер Rezolver"
+        "Мой любимчик Кодер {RED}Rezolver"
     };
 
     private static readonly Regex ColorToken = new(
