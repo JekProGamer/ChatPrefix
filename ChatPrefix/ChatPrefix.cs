@@ -103,15 +103,17 @@ public sealed class ChatPrefix : BasePlugin
 
     private HookResult HandleChat(CCSPlayerController? player, CommandInfo command, bool teamOnly)
     {
-        if (player == null || !player.IsValid || command.ArgCount < 2)
+        if (player == null || !player.IsValid)
             return HookResult.Handled;
 
-        var message = command.ArgString.Trim();
-        if (string.IsNullOrWhiteSpace(message))
-            return HookResult.Handled;
+        // An empty say/say_team command becomes the server's friendly greeting.
+        var message = command.ArgCount >= 2 ? command.ArgString.Trim() : string.Empty;
 
         if (message.Length >= 2 && message[0] == '"' && message[^1] == '"')
-            message = message[1..^1];
+            message = message[1..^1].Trim();
+
+        if (string.IsNullOrWhiteSpace(message))
+            message = $"{ChatColors.Red}❤️ Я люблю {ChatColors.Orange}RezTop.cc";
 
         // Record ! chat before player_chat is emitted. The event hook will hide
         // that exact sender's next chat event, while this listener returns Continue
