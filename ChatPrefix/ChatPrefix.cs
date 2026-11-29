@@ -29,11 +29,11 @@ public sealed class ChatPrefix : BasePlugin
 
     private static readonly string[] EmptyChatMessages =
     {
-        "Я люблю RezTop.cc",
-        "Лучшие Читы на RezTop.cc",
+        "Я люблю {ORANGE}RezTop.cc",
+        "Лучшие Читы на {ORANGE}RezTop.cc",
         "Rezolver могет",
-        "Как вам RezTop?",
-        "Кстати RezTop могёт CS"
+        "Как вам {ORANGE}RezTop{WHITE}?",
+        "Кстати {ORANGE}RezTop{WHITE} могёт CS"
     };
 
     private static readonly Regex ColorToken = new(
@@ -133,7 +133,7 @@ public sealed class ChatPrefix : BasePlugin
                 index = (index + _random.Next(1, EmptyChatMessages.Length)) % EmptyChatMessages.Length;
 
             _lastEmptyMessageIndex = index;
-            message = $"{ChatColors.Red}❤️ {ChatColors.White}{EmptyChatMessages[index]}";
+            message = $"{ChatColors.Red}❤️ {ChatColors.White}{FormatTemplate(EmptyChatMessages[index], player)}";
         }
 
         // Record ! chat before player_chat is emitted. The event hook will hide
