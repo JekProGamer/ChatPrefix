@@ -24,6 +24,18 @@ public sealed class ChatPrefix : BasePlugin
     private readonly Dictionary<ulong, DateTime> _punishedUntil = new();
     private readonly Dictionary<uint, DateTime> _pendingHiddenChat = new();
 
+    private readonly Random _random = new();
+    private int _lastEmptyMessageIndex = -1;
+
+    private static readonly string[] EmptyChatMessages =
+    {
+        "Я люблю RezTop.cc",
+        "Лучшие Читы на RezTop.cc",
+        "Rezolver могет",
+        "Как вам RezTop?",
+        "Кстати RezTop могёт CS"
+    };
+
     private static readonly Regex ColorToken = new(
         @"\{(?<color>[A-Za-z]+)\}",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
@@ -113,7 +125,16 @@ public sealed class ChatPrefix : BasePlugin
             message = message[1..^1].Trim();
 
         if (string.IsNullOrWhiteSpace(message))
-            message = $"{ChatColors.Red}❤️ Я люблю {ChatColors.Orange}RezTop.cc";
+        {
+            var index = _random.Next(EmptyChatMessages.Length);
+
+            // Avoid sending the same greeting twice in a row when there is more than one option.
+            if (EmptyChatMessages.Length > 1 && index == _lastEmptyMessageIndex)
+                index = (index + _random.Next(1, EmptyChatMessages.Length)) % EmptyChatMessages.Length;
+
+            _lastEmptyMessageIndex = index;
+            message = $"{ChatColors.Red}❤️ {ChatColors.White}{EmptyChatMessages[index]}";
+        }
 
         // Record ! chat before player_chat is emitted. The event hook will hide
         // that exact sender's next chat event, while this listener returns Continue
